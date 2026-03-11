@@ -9,12 +9,8 @@
 
 ## 前置条件
 
-新 instance 的环境需要满足：
-
-1. **EC2 (Ubuntu, ARM64)** — 已启动，可 SSH
-2. **Node.js** — 已通过 nvm 安装（推荐 v22.x）
-3. **OpenClaw** — 已全局安装并运行（`npm install -g openclaw`），webchat 可访问
-4. **AWS CLI** — 已配置，EC2 IAM Role 有以下权限：
+1. **OpenClaw** — 已全局安装并运行，webchat 可访问
+2. **AWS CLI** — 已配置，IAM Role 有以下权限：
    - S3: CreateBucket, PutObject, GetObject, PutBucketPolicy, PutPublicAccessBlock
    - CloudFront: CreateDistribution, CreateFunction, PublishFunction, CreateOriginAccessControl, CreateInvalidation
    - Bedrock: 模型访问已开通

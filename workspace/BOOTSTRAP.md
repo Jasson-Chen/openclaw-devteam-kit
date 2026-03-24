@@ -125,27 +125,33 @@ kiro-cli whoami
 
 适合有 AWS Organization 的企业用户。
 
+**⚠️ 重要**：kiro-cli login 是交互式命令，必须在 PTY 模式下运行（`exec` with `pty=true`）。非 PTY 模式会报 `failed to construct request`。
+
 ```bash
-kiro-cli login --license pro --identity-provider <IDENTITY_PROVIDER_URL> --region <REGION>
+# 必须使用 PTY 模式！kiro-cli 会交互式确认 Start URL 和 Region
+kiro-cli login --license pro --identity-provider <IDENTITY_PROVIDER_URL> --region <REGION> --use-device-flow
 ```
+
+运行后 kiro-cli 会：
+1. 交互式确认 Start URL（回车确认）
+2. 交互式确认 Region（回车确认）
+3. 输出 device code + 授权 URL
 
 用户需要提供：
 - Identity Provider URL（例如 `https://d-xxxxxxxxxx.awsapps.com/start`）
 - Region（例如 `us-east-1`）
+
+将 device code 和 URL 发给用户，让用户在浏览器中完成授权。
 
 ### 选项 B: Builder ID (Free)
 
 适合个人开发者，免费使用。
 
 ```bash
-kiro-cli login --license free
-```
-
-两种方式都会打开浏览器进行 OAuth 授权。如果是 headless 环境（无浏览器），加 `--use-device-flow`：
-
-```bash
 kiro-cli login --license free --use-device-flow
 ```
+
+同样需要 PTY 模式。运行后会输出 device code + 授权 URL。
 
 **告知用户**：登录过程需要在浏览器中完成授权，请按提示操作。完成后回来告诉你。
 

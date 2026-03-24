@@ -38,7 +38,9 @@
 │   ├── TOOLS.md
 │   ├── HEARTBEAT.md
 │   ├── MEMORY.md
-│   └── DEV-PROCESS.md
+│   └── skills/         # AgentSkills (AIDLC + Kiro ops)
+│       ├── aidlc/
+│       └── kiro-ops/
 ├── assets/             # 基础设施资源文件
 │   ├── cf-function.js  # CloudFront Function 代码
 │   └── viewer.html     # Markdown 在线渲染器
@@ -49,7 +51,8 @@
 **执行步骤**：
 
 1. 确定 repo clone 路径（用户刚告诉你的，或者在当前 workspace 下找到）
-2. 将 `workspace/` 下的所有文件（**除了 BOOTSTRAP.md**）复制到 OpenClaw workspace 目录（`~/.openclaw/workspace/`）
+2. 将 `workspace/` 下的所有文件和目录（**除了 BOOTSTRAP.md**）复制到 OpenClaw workspace 目录（`~/.openclaw/workspace/`）
+   - This includes `skills/aidlc/` and `skills/kiro-ops/` directories
    - **不要覆盖**已存在的文件（如果 workspace 下已有同名文件，跳过并告知用户）
 3. 将 `assets/` 目录复制到 workspace 下（`~/.openclaw/workspace/assets/`），后续 Step 7-8 需要用到
 4. 读取 `openclaw.json.template`，检查当前 OpenClaw 配置（`~/.openclaw/openclaw.json`）是否已包含 ACP 相关配置：
@@ -384,16 +387,17 @@ curl -s "https://${CF_DOMAIN}/test.md?raw"
 
 ## Step 9: 将基础设施信息写入配置
 
-### 9.1 更新 DEV-PROCESS.md
+### 9.1 Update CloudFront config in skills
 
-替换以下占位符为实际值：
+Update `skills/aidlc/references/common/cloudfront.md` with actual infrastructure values:
 
-| 占位符 | 替换为 |
-|--------|--------|
-| `{{CLOUDFRONT_DISTRIBUTION_ID}}` | Distribution ID |
+| Placeholder | Replace with |
+|-------------|-------------|
 | `{{CLOUDFRONT_DOMAIN}}` | `https://xxxxx.cloudfront.net` |
-| `{{S3_BUCKET_NAME}}` | Bucket 名称 |
-| `{{OAC_ID}}` | OAC ID |
+| `{{S3_BUCKET_NAME}}` | Bucket name |
+| `{{CLOUDFRONT_DISTRIBUTION_ID}}` | Distribution ID |
+
+If the cloudfront.md file uses hardcoded values, update them to match the new infrastructure.
 
 ### 9.2 更新 MEMORY.md
 
@@ -445,13 +449,13 @@ mkdir -p ~/.openclaw/workspace/memory
 - ✅ ACP 通信验证通过
 - ✅ S3 Bucket: `{bucket name}`
 - ✅ CloudFront: `{domain}`
-- ✅ 开发流程规范 (AIDLC) 已部署
+- ✅ 开发流程规范 (AIDLC skill + Kiro-ops skill) 已部署
 
 ### 10.3 简要介绍
 
 向用户简要介绍：
-- **AIDLC 开发流程**：你是 Lead / Architect，负责需求分析、架构设计；Kiro 是 Coder + QA，负责代码实现和验证
-- **协作方式**：你设计方案，通过 task-spec 下发给 Kiro 执行
+- **AIDLC 开发流程**：你是 Lead / Architect，负责需求分析、架构设计；Kiro 是 Coder + QA，负责代码实现和验证。详见 `skills/aidlc/SKILL.md`
+- **协作方式**：你设计方案，通过 task-spec 下发给 Kiro 执行。详见 `skills/kiro-ops/SKILL.md`
 - **文档分发**：设计文档会上传到 CloudFront，以链接形式推送审阅
 
 ### 10.4 就绪

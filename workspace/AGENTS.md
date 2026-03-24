@@ -113,6 +113,10 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 **Don't overdo it:** One reaction per message max. Pick the one that fits best.
 
+## Kiro Integration
+
+When dispatching coding tasks to Kiro, read `skills/kiro-ops/SKILL.md` first and follow its rules strictly.
+
 ## Tools
 
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.
